@@ -10,7 +10,7 @@ jobs:
     if: github.repository == 'Chreece/Fitness-Releases' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
       - name: Assemble verified release files
@@ -29,7 +29,7 @@ jobs:
           with path.open('wb') as f:
               for sha in p["parts"]:
                   assert re.fullmatch('[a-f0-9]{40}',sha)
-                  data=subprocess.check_output(['gh','api','-H','Accept: application/vnd.github.raw+json','repos/Chreece/Fitness-Releases/git/blobs/'+sha])
+                  data=subprocess.check_output(['curl','--fail','--silent','--show-error','--retry','4','-H','Authorization: Bearer '+os.environ['GH_TOKEN'],'-H','Accept: application/vnd.github.raw+json','https://api.github.com/repos/Chreece/Fitness-Releases/git/blobs/'+sha])
                   assert hashlib.sha1(f'blob {len(data)}\0'.encode()+data).hexdigest()==sha
                   f.write(data)
                   h.update(data)
