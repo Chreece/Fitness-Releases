@@ -1,0 +1,53 @@
+name: Publish signed Android APK
+on:
+  workflow_dispatch:
+  push:
+    paths: ['publish.json']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'Chreece/Fitness-Releases' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Assemble verified release files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          python3 - <<'PY'
+          import json,os,hashlib,subprocess,re,pathlib
+          p=json.load(open("publish.json"))
+          m=json.load(open("stable/latest.json"))
+          v=m["versionName"]
+          assert re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+",v) and 0<m["size"]<=440401920
+          path=pathlib.Path("Fitness-Mobile-"+v+".apk")
+          h=hashlib.sha256()
+          with path.open('wb') as f:
+              for sha in p["parts"]:
+                  assert re.fullmatch('[a-f0-9]{40}',sha)
+                  data=subprocess.check_output(['gh','api','-H','Accept: application/vnd.github.raw+json','repos/Chreece/Fitness-Releases/git/blobs/'+sha])
+                  assert hashlib.sha1(f'blob {len(data)}\0'.encode()+data).hexdigest()==sha
+                  f.write(data)
+                  h.update(data)
+          assert path.stat().st_size==m["size"] and h.hexdigest()==m["sha256"]
+          for x in m["parts"]:
+              assert re.fullmatch('[a-f0-9]{40}',x['blob'])
+              part=pathlib.Path('objects',x['blob']+'.bin')
+              assert hashlib.sha256(part.read_bytes()).hexdigest()==x['sha256']
+          with open(os.environ["GITHUB_ENV"],"a") as out: print("VERSION="+v,file=out)
+          PY
+      - name: Check signer and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          apk="Fitness-Mobile-$VERSION.apk"
+          tools=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)
+          "$tools" verify --print-certs "$apk" | grep -Fx 'Signer #1 certificate SHA-256 digest: 0d7cc520c3cb20b1adb7212ccddf9c9d9f2c9397314c89c3027f50fd56d116d3'
+          sha256sum "$apk" > SHA256SUMS
+          mapfile -t parts < <(jq -r '.parts[].blob | "objects/" + . + ".bin"' stable/latest.json)
+          gh release create "v$VERSION" --target "$GITHUB_SHA" --title "Fitness Mobile $VERSION" --notes "$(jq -r '.changes.en[]' stable/latest.json)" "$apk" SHA256SUMS stable/latest.json "${parts[@]}"
