@@ -26,8 +26,23 @@ jobs:
           assert re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+",v) and 0<m["size"]<=440401920
           path=pathlib.Path("Fitness-Mobile-"+v+".apk")
           h=hashlib.sha256()
+          if 'base' in p:
+              base=p["base"]
+              assert re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+",base)
+              apk="Fitness-Mobile-"+base+".apk"
+              subprocess.run(["gh","release","download","v"+base,"-p",apk],check=True)
+              prior=open(apk,"rb")
           with path.open('wb') as f:
               for sha in p["parts"]:
+                  if isinstance(sha,list):
+                      offset,length=sha
+                      assert offset>=0 and 0<length<=m["size"]
+                      prior.seek(offset)
+                      data=prior.read(length)
+                      assert len(data)==length
+                      f.write(data)
+                      h.update(data)
+                      continue
                   assert re.fullmatch('[a-f0-9]{40}',sha)
                   data=subprocess.check_output(['curl','--fail','--silent','--show-error','--retry','4','-H','Authorization: Bearer '+os.environ['GH_TOKEN'],'-H','Accept: application/vnd.github.raw+json','https://api.github.com/repos/Chreece/Fitness-Releases/git/blobs/'+sha])
                   assert hashlib.sha1(f'blob {len(data)}\0'.encode()+data).hexdigest()==sha
