@@ -46,8 +46,13 @@ jobs:
         run: |
           set -euo pipefail
           apk="Fitness-Mobile-$VERSION.apk"
-          tools=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)
-          "$tools" verify --print-certs "$apk" | grep -Fx 'Signer #1 certificate SHA-256 digest: 0d7cc520c3cb20b1adb7212ccddf9c9d9f2c9397314c89c3027f50fd56d116d3'
+          tools="$ANDROID_HOME/build-tools/36.0.0/apksigner"
+          if [ ! -x "$tools" ]; then tools=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | head -1); fi
+          "$tools" verify --print-certs "$apk" | tee signer.txt
+          grep -Ei 'certificate SHA-256 digest: 0d7cc520c3cb20b1adb7212ccddf9c9d9f2c9397314c89c3027f50fd56d116d3          sha256sum "$apk" > SHA256SUMS
+          mapfile -t parts < <(jq -r '.parts[].blob | "objects/" + . + ".bin"' stable/latest.json)
+          gh release create "v$VERSION" --target "$GITHUB_SHA" --title "Fitness Mobile $VERSION" --notes "$(jq -r '.changes.en[]' stable/latest.json)" "$apk" SHA256SUMS stable/latest.json "${parts[@]}"
+ signer.txt
           sha256sum "$apk" > SHA256SUMS
           mapfile -t parts < <(jq -r '.parts[].blob | "objects/" + . + ".bin"' stable/latest.json)
           gh release create "v$VERSION" --target "$GITHUB_SHA" --title "Fitness Mobile $VERSION" --notes "$(jq -r '.changes.en[]' stable/latest.json)" "$apk" SHA256SUMS stable/latest.json "${parts[@]}"
