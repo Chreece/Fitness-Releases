@@ -68,3 +68,12 @@ jobs:
           sha256sum "$apk" > SHA256SUMS
           mapfile -t parts < <(jq -r '.parts[].blob | "objects/" + . + ".bin"' stable/latest.json)
           gh release create "v$VERSION" --target "$GITHUB_SHA" --title "Fitness Mobile $VERSION" --notes "$(jq -r '.changes.en[]' stable/latest.json)" "$apk" SHA256SUMS stable/latest.json "${parts[@]}"
+  circle-health:
+    runs-on: ubuntu-latest
+    permissions: {}
+    timeout-minutes: 2
+    steps:
+      - name: Verify the default Circle service
+        run: |
+          set -euo pipefail
+          curl --max-time 12 --retry 2 -fsS https://fitness-circle.fitness-circle.workers.dev/health | jq -e '.service == "Fitness Circle" and .version == 1'
