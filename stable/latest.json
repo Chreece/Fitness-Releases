@@ -1,99 +1,102 @@
 {
   "format": "fitness-apk-v1",
   "package": "org.chreece.fitness.app",
-  "versionCode": 1194,
-  "versionName": "0.8.124",
-  "size": 296775779,
-  "sha256": "cd92984a023ddbf4b5e4eb1751345f506b8d800bff1812ba9eec3233d8c97deb",
+  "versionCode": 1195,
+  "versionName": "0.8.125",
+  "size": 296796259,
+  "sha256": "776b875f18dc3d61e46f1fb4f4f5329fa168b8535d2955fae777adaaa0fcff50",
   "changes": {
     "en": [
-      "Active workouts fit the space between the header and controls. Tap the fullscreen icon to switch to details.",
-      "Share live power, cadence and speed separately with Home Assistant."
+      "The seven-day planner appears automatically in Overview and Calendar outside an active long-term plan.",
+      "A recent race or unusually demanding session can prompt rest and a check-in before an optional easy recovery walk.",
+      "Home Assistant can show planner mode, main sleep duration and remaining recovery minutes."
     ],
     "el": [
-      "Η ενεργή προπόνηση προσαρμόζεται στον χώρο ανάμεσα στην κεφαλίδα και τα χειριστήρια. Πάτησε το εικονίδιο πλήρους οθόνης για λεπτομέρειες.",
-      "Κοινοποίησε χωριστά ισχύ, ρυθμό περιστροφής και ταχύτητα στο Home Assistant."
+      "Το πρόγραμμα 7 ημερών εμφανίζεται αυτόματα στην Επισκόπηση και στο ημερολόγιο όταν δεν υπάρχει ενεργό μακροπρόθεσμο πρόγραμμα.",
+      "Μετά από αγώνα ή απαιτητική προπόνηση μπορεί να προταθεί ξεκούραση και έλεγχος αποκατάστασης πριν από προαιρετικό ήπιο περπάτημα.",
+      "Νέοι αισθητήρες Home Assistant για τον προγραμματισμό, τον ύπνο και την αποκατάσταση."
     ],
     "de": [
-      "Das laufende Training passt zwischen Kopfzeile und Bedienelemente. Das Vollbildsymbol öffnet die Details.",
-      "Leistung, Trittfrequenz und Geschwindigkeit lassen sich einzeln mit Home Assistant teilen."
+      "Der 7-Tage-Plan erscheint automatisch in Übersicht und Kalender, wenn kein Langzeitplan läuft.",
+      "Nach einem Wettkampf oder einer hohen Belastung kann die App Ruhe und nach dem Check-in einen optionalen Erholungsspaziergang vorschlagen.",
+      "Neue Home-Assistant-Sensoren für Planmodus, Hauptschlaf und verbleibende Erholungszeit."
     ]
   },
   "parts": [
     {
-      "blob": "ed2cee4a4bb659a7a7482867fdd6f2e1a96f6931",
+      "blob": "2f445bff82c5b0591cedfcf5fb8670d315b47bde",
       "size": 491520,
-      "sha256": "4515f6479cfb1debc96b78b35592a4c3326047111e091a3c740472fcb6acad80"
+      "sha256": "0c46711be05cf56156e4cd32e162130056c0ca6eb7c1c4295f51c2ad9b47ee6a"
     },
     {
-      "blob": "eb8b970b3c5cf938b0afe47cb859df020928a304",
+      "blob": "0c02870035212b7be8f2f28041580743bd1170e4",
       "size": 491520,
-      "sha256": "ec2bbceab1eef6010e3ace2958a60d26875e439275fb0aac092499ebbb1d9f0e"
+      "sha256": "1b94d499b2e4d33619f559e25a3ca3bdb145a8cebeba320777ad9ea3886f8491"
     },
     {
-      "blob": "d981b048e41ed215bf5aaa096f98292961a8f4ee",
+      "blob": "ea63139a5eb378d942ea45969d48d15050754e81",
       "size": 491520,
-      "sha256": "74fcf4259eaa8fbccde809a4d5f17e8c012020797b7bef825cb7ec5c419042cc"
+      "sha256": "98550fa4f549e4e221dfc205aed8899638a7b7052941af55fa0311a0a5a5ed2c"
     },
     {
-      "blob": "b7b09bfabd42e4465147468eecf1d84ed2729075",
+      "blob": "d8591fd207d4e2513e05b34de81bdbe0a0d1e504",
       "size": 491520,
-      "sha256": "46842fb36ca00c9723007f7692a3d6edf818c2f0240da50dccb35b2e5bc1a210"
+      "sha256": "cc082eca39a2d22e785b36ee9c9377df74579436cc6c42fe5558a9d7f270ae01"
     },
     {
-      "blob": "72f0d4c2570472869d7bd796d31ff1622f27ea92",
+      "blob": "b68592e5a2edb91ded34220b9d3e0cf7962d33e6",
       "size": 491520,
-      "sha256": "b8242ac139342dad30091464ee6071646ce6c7573fcc3fc2e56fccc2b190c0b2"
+      "sha256": "fbb5440c423db510e9389d98dab6f2d883bbcb2ba2feefc9706c39d612250d7b"
     },
     {
-      "blob": "87116f59c7dc0fcc758d463ce34ceb8094db68b2",
+      "blob": "d1c5be35ff696a85cf5f8c8ad02cea9071e8cad9",
       "size": 491520,
-      "sha256": "5142768143e3fc562f0d5b912d84e88fa66ac069b9d8593416c8ac83c4860a8d"
+      "sha256": "71094513239bc66bb78b613413d6ecbce72d0b95bfdce4bc958803e7233b7e9a"
     },
     {
-      "blob": "fde7e482172d3979590fbf83eb29cbfec22e181a",
+      "blob": "e0c50a8c81a585e3b5dbf86abec27c3bb92341e5",
       "size": 491520,
-      "sha256": "8dcb1baeff375cd1986d14f92c4492de8bad093804340b9ff7b69ec6b637120b"
+      "sha256": "5de650977202f94c331a968cf9407e4621e7884637287e81e8ca5cb0e40a2d4c"
     },
     {
-      "blob": "f016a29f551538ddb6078a359a30c90234c91eda",
+      "blob": "3ba690743c00bb0b89c97068cd74bf6ecbae1b71",
       "size": 491520,
-      "sha256": "5e4a678d35a75b22537d2f9d3042e0b2a2c34f626b406a45ff6a0efed106b0ad"
+      "sha256": "65c7536a91310e9034bc453166951a561aa09e06ae7f989b76fa32646c4d340b"
     },
     {
-      "blob": "44b78ae3fad8742534a64578983767e8133c0525",
+      "blob": "6b7f6bed67d1da2b9f3959825cd44e951701ca03",
       "size": 491520,
-      "sha256": "6811f508a0ec4ccdd5ec7adc3dd3d09cc9dd75fbe3707c516ada5f8be2887099"
+      "sha256": "1828556f00e59cd1295bdb467ae3bc2d529aa09d2811cfcca52622de75323faa"
     },
     {
-      "blob": "7e7c68bd0850eb5864467895af7f63eb46b76180",
+      "blob": "0c80610fe1306c1dbcc7e41d142a48a8500481ca",
       "size": 491520,
-      "sha256": "865f8df7c697ec00e45e73822b0d3a8ca9e972c477d5cef87f0c1b4f0f6622e6"
+      "sha256": "e8e2934ed0cc1524c3300b7475cddb5b65fc1536b770e62eefcb5a47bf6913ed"
     },
     {
-      "blob": "e3ca73b320daf4916ae02fa0d16b132dd00f0412",
+      "blob": "f97c4c3fbb4e2c5a3fc74b18331fa03b7eafad04",
       "size": 491520,
-      "sha256": "6e2171859ffed3531e340551091204a3e216395d89209fad3881a8dcdf291b51"
+      "sha256": "16cc6c97d65a0aaf1daf47cd6cb411ffb81fbae4b8932181a99262aca1447d0f"
     },
     {
-      "blob": "1e44d6eac772f21fca3e85b989d3a18493f45679",
+      "blob": "756cac70f61f2106d72b7f48285f495e62908d65",
       "size": 491520,
-      "sha256": "3e47dd49650ac8d4b7683d3a1aaa1d665f34da2f201409975835bef598a689c1"
+      "sha256": "f7f3c111c8ee3f41d2f6099b92be0f917706783ad6f19abfe7487ba73c2c314d"
     },
     {
-      "blob": "f1cadbf33d9778a95837349113807a4a3d353674",
+      "blob": "c361705f8885428d455a1bc9229d821f9dc55dc9",
       "size": 491520,
-      "sha256": "288341614ef316b4d1deb55b075e697c1404481f59f9cccf8aff0cdf98681087"
+      "sha256": "cdbb37ed5520c725262ff33c623d8526e3b6c3d94cac91d99efdd46bfaa9436c"
     },
     {
-      "blob": "36e5d8710cde11100c087272ce498095cd3440ae",
+      "blob": "52c5ddcf28362c619c7297a2ec38b4a529613f79",
       "size": 491520,
-      "sha256": "24d5c19d2b65aa658f754e7a86a15dcffbc14dc0fe92b588d9da2785d0f6a366"
+      "sha256": "7ec7c60ffb5fc9a86febfcfeef4c6494ccc5aceb8fbe967c9faba2e359aced34"
     },
     {
-      "blob": "dea3d7166e18c890cfe4a6eb2fd79e433b966eab",
-      "size": 110935,
-      "sha256": "a6e37147cb1aa5283ddd6e07776d4b3aac9d08c487b95b26b70438fb687be234"
+      "blob": "a7c8c7dfcb5e795d3cc212d5ec78e3a26e2b7f69",
+      "size": 125001,
+      "sha256": "201dd68ee0585474b3c769977bf998da8e2280967afeef416df5eb523ad201db"
     }
   ]
 }
