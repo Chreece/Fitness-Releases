@@ -1,25 +1,22 @@
 {
   "format": "fitness-apk-v1",
   "package": "org.chreece.fitness.app",
-  "versionCode": 1201,
-  "versionName": "0.8.131",
-  "size": 296947811,
-  "sha256": "24168743f4c7d8ef73c4d82f11c622f5dbf495e7bb127d1fc2375ea251794d12",
+  "versionCode": 1203,
+  "versionName": "0.8.133",
+  "size": 297017443,
+  "sha256": "d6bb44e1d8d482dcfa71196471a983adfdb5a896a677866303e0076c14b60560",
   "changes": {
     "en": [
-      "Choose one running goal, browse programs by category and set intensity per sport. Ignored devices now appear only in My devices.",
-      "Provider setup guides, Garmin Connect via Health Connect and per-source history choices. All available history is selected by default.",
-      "Review old imports before deletion and optionally receive low-storage prompts in Fitness settings."
+      "Update individual fitness inputs from recent measurements, workouts and eligible test estimates. Review the source and date, then save at the bottom.",
+      "Name each Home Assistant connection’s sensors and controls. New native button.* controls work directly where supported. Existing helpers remain compatible."
     ],
     "el": [
-      "Επίλεξε έναν στόχο τρεξίματος, προγράμματα ανά κατηγορία και ένταση ανά άθλημα. Οι αγνοημένες συσκευές εμφανίζονται μόνο στις συσκευές μου.",
-      "Οδηγοί σύνδεσης, Garmin Connect μέσω Health Connect και εύρος ιστορικού ανά πηγή. Προεπιλογή όλο το διαθέσιμο ιστορικό.",
-      "Έλεγχος παλιών εισαγωγών πριν τη διαγραφή και προαιρετική ειδοποίηση για περιορισμένο χώρο στις ρυθμίσεις Fitness."
+      "Ενημέρωσε κάθε στοιχείο φυσικής κατάστασης από πρόσφατες μετρήσεις, προπονήσεις και κατάλληλες δοκιμές. Έλεγξε πηγή και ημερομηνία και αποθήκευσε στο τέλος.",
+      "Όρισε όνομα για τους αισθητήρες και τα χειριστήρια κάθε σύνδεσης Home Assistant. Τα νέα button.* λειτουργούν απευθείας όπου υποστηρίζονται. Τα παλιά βοηθήματα παραμένουν συμβατά."
     ],
     "de": [
-      "Ein Laufziel wählen, Programme nach Kategorie durchsuchen und Intensität je Sportart einstellen. Ignorierte Geräte nur unter Meine Geräte.",
-      "Einrichtungshilfen, Garmin Connect über Health Connect und Importzeitraum je Quelle. Voreinstellung ist der gesamte verfügbare Verlauf.",
-      "Alte Importe vor dem Löschen prüfen und bei Bedarf Speicherwarnungen in Fitness aktivieren."
+      "Fitnesswerte einzeln aus aktuellen Messungen, Trainings und geeigneten Tests übernehmen. Quelle und Datum prüfen und unten speichern.",
+      "Sensoren und Tasten je Home-Assistant-Verbindung benennen. Neue button.*-Tasten funktionieren direkt, sofern unterstützt. Vorhandene Helfer bleiben kompatibel."
     ]
   },
   "parts": [
@@ -69,99 +66,99 @@
       "sha256": "d4570589de81b171cc899227405846651d5561729a0fe8ea04550a9ad54f08ef"
     },
     {
-      "blob": "d4ef7df22de55be80fa9e09a640074820b389857",
+      "blob": "6f060dac672dd8a7d028542dc04da712ceca0727",
       "size": 491520,
-      "sha256": "5f91e2d80e7d48babadb576261279f6d70cc5b5f19aa1fd243bc84dba775a4f6"
+      "sha256": "7cd7ff888788c3531aa276e914327b130d134d45b257f86c9d98dc6042b20da6"
     },
     {
-      "blob": "92dc41999bd9620876c5e1f4c28a5496ce07144a",
+      "blob": "5d582e9ab573bd7856a2e1ca9839027a7ed14938",
       "size": 491520,
-      "sha256": "eacb62bcb518fd819db8cfd5a18c742b211a32b0f6f121fbe4a45caa38bfcf3d"
+      "sha256": "c0813b34ed5b3e48f7dffa60232522dee147792af04637bc698ac05138b3ccc1"
     },
     {
-      "blob": "1ea3b8a766eeda70b50f6e67c193d95224b4fda3",
+      "blob": "ef45d022087b8a12698f0e9256b405f8832806df",
       "size": 491520,
-      "sha256": "6284c04e31bcfb24fd202251934b6b380625607f08073f4c7379f2a84f393435"
+      "sha256": "3614343f77fafd257e5de2b572672a1660f8cdb9d30b96f517878a9187e2152c"
     },
     {
-      "blob": "20477104e29b3ea0c4c5ecf2997c15ca3b056529",
+      "blob": "b51a047d66ce307e3c5e3326b2641c0594fb605f",
       "size": 491520,
-      "sha256": "01f868fd8478b25c647e9049b4e5f0e563e69d7469231ed40a4c99c394d7bb88"
+      "sha256": "584134dcefc5584db63463796c9d84c25f0c088691c882eaa98314b9fdecd3cf"
     },
     {
-      "blob": "0a7233f9d9814ca17f6ee782a0fd4ff42f001c58",
+      "blob": "1958607470310d17207107f7a2cad18a39bfa879",
       "size": 491520,
-      "sha256": "1066c8d7197a17a3ce0e28bcf586f96d25ff744aae55b2bf888d292e8f533b9d"
+      "sha256": "3226b2e911b60d0abd522e4e37c6d373d2ae341d5dca3ef64f9355ff8fe25394"
     },
     {
-      "blob": "320085a77afbc3ade94f1be1731fe88ec0d7856f",
+      "blob": "27f1c4c7d95a11c2cc3d6f1fcacabc612e3ced02",
       "size": 491520,
-      "sha256": "2860689462d4103bcfcd2d14ce3308389426723dc0851fb49313fc6fce7ed27b"
+      "sha256": "1785f35691244a84acd1c04aa8823bc6fc6cdd069f74232ef57719134c783124"
     },
     {
-      "blob": "fe3fa34079e39c9b07334cd25ca861175d5d1cf3",
+      "blob": "470e5e4fd9b964954c1be3019cd350d846408e9c",
       "size": 491520,
-      "sha256": "e6200498e31e4682b5dafc18d566078961b3b9f3dd5f75193525070aa3a9df95"
+      "sha256": "6eb9d12a1f47bf3ae20d564e9259297bd2baf8b39aca140349f5067d34b6a266"
     },
     {
-      "blob": "872cbd9bc70fbb9818ae2aa4899c9f8d9e90b750",
+      "blob": "fcb464eb41ce9a4d2e6e6532ca959126ef63b6a9",
       "size": 491520,
-      "sha256": "858a4fe8b7631f97abc49a77e4bf3884ef7244e74aa98d2e201e9e5be1f2d580"
+      "sha256": "f05f24d4683ddd1b660113ddb59d42d4084a255aec959ff8fdae51a1cd4bbd22"
     },
     {
-      "blob": "6fe73f0df3d3e177682036ac9c8b75044a8f3fb2",
+      "blob": "6feb8e9404531d0484406b1bcc1ea1ce16b9cb35",
       "size": 491520,
-      "sha256": "230762c7a4252cf75d8ad673b97227fb5f2846fc279fec4eaac72cbcde94c565"
+      "sha256": "fb84db99baaf65b227480b18fa6055830fa9be2ca368c557df18318d3c7fed01"
     },
     {
-      "blob": "4acf276bb51e9ae9ab47e715798721638963d4a2",
+      "blob": "f63a2f4ad8eb976bb64f33d5b37a06af604429c3",
       "size": 491520,
-      "sha256": "8c403be4db798123b1ba3b6017c0fe0d92bd65d0745e396f7796015353b5269b"
+      "sha256": "53c0a186a848b07cd9000548990c52e883d302c7e1c6a1e46fbf738ac8a1b7c4"
     },
     {
-      "blob": "f221e2fbd46d115ff6317b661cc08076446f1910",
+      "blob": "7d473d7142c142aceed9fa2fc1671210d01313fe",
       "size": 491520,
-      "sha256": "ba32bef6bd679ec14d25b186c0f79ed60009458b297685c9423db664088de6e2"
+      "sha256": "053677e3730366cfdd9fd5ca97d06f7aa27a32a4cb128104c7134fdde5a3dcff"
     },
     {
-      "blob": "6e225817825bec8c457293f316bdd66ed963a5a9",
+      "blob": "e52c59424d53591db84091196e469b021ac52624",
       "size": 491520,
-      "sha256": "5e967f4da29c3345dc9fc9b7313ef2b2b2fcd4c5a85c2026100503684e3c7edb"
+      "sha256": "cebfa7f46339b3646dfd7d2a00d3ea23b8d5d4acde912890472ebfb92097cc3d"
     },
     {
-      "blob": "bd310b2bf6bdc531467bec37193ea91250960d02",
+      "blob": "e4ce15a18ddc05c2e47ba86af5472298444cd725",
       "size": 491520,
-      "sha256": "278f36425b51f8c17692b53bf005aad77d41d9e964e1108edaec6d41f85c8aed"
+      "sha256": "415b793f94ce1af9a690dcf8a8402fe89f41d99e2c1017769ed42fb9ec30af6e"
     },
     {
-      "blob": "3008bb191f5b1bccfc4fe6760d4a321385894474",
+      "blob": "7056d67fa5ed27a3cbcdca86d7034f69b3cf44fc",
       "size": 491520,
-      "sha256": "4c2e815386ba13f7d31e54a854bf3f79df1324d0cce76478b8f58120eefa11a4"
+      "sha256": "71011e44878f405e1e2d90dbf2fb85b161b8b85d233812a7504195e05b887ffd"
     },
     {
-      "blob": "6935f9fb69f3798ea32dd551515b00da046f1809",
+      "blob": "f68735a1f805642553b41ecd7961f39bb3f5fb96",
       "size": 491520,
-      "sha256": "3cce1887ceffcc1ec1e206179f061f4216e7ec114a3ba54e6b3bb4a8a10d28f0"
+      "sha256": "cc0dc0bf3df6a7d54153ef2da33670242b4a5cf072a89b9275dc3b294047f699"
     },
     {
-      "blob": "8e765a3d657000f81b6056543f0139ffd5eef69b",
+      "blob": "23553c7a8e1f8bf6cd09e3f44a33064b59c46763",
       "size": 491520,
-      "sha256": "c9b5398dda65e076f62aff06ad8163625c0ca5c2a96750301f7b82af1bc6b523"
+      "sha256": "4280ccf2b5a5024d29afbad1c6b0cb1ef7ceb9145144ace4c8d007529fd2e523"
     },
     {
-      "blob": "5afc1abca9fb5ea31aa4ed4b403365016ff16374",
+      "blob": "67483a28adcaabbe06a8504bb98467b72ae99ee5",
       "size": 491520,
-      "sha256": "7b6f2e50e48979191f9f0e630690ef4aecacacb5bd26ed0dffafecdb22de1b0a"
+      "sha256": "e892142c08993f89e6535ec1ae3860ac1cf6d515b93f92a70d8e7ba60a46d153"
     },
     {
-      "blob": "deed16848080af535c4722ce71996185c0ae3fe3",
+      "blob": "a3e58a4cb67fdd106f8418680840ec409f6b898c",
       "size": 491520,
-      "sha256": "f3d608254f8888cdf062074827a03bb44b498e56cbd3ae95225d1fa553db8284"
+      "sha256": "7b2b13962337350636a18ac9ea785a43bed9fcd399b2f19b7d7aa97261cc9c82"
     },
     {
-      "blob": "334a1c0177b604f4b208d01fd69fa48e47e5a2dd",
-      "size": 418835,
-      "sha256": "d160775e0a183690dce867a9d46b0eeb8f8e64d8edc3b8f2e5fd2004b1df861c"
+      "blob": "fc8b0c4e2392695d2a63ac54ee88cbb8adc34afa",
+      "size": 450065,
+      "sha256": "9470f54dfeb4310be14302ff3955e957bb44d0aba80ef923ee79fe80f156da7f"
     }
   ]
 }
