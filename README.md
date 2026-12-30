@@ -28,6 +28,17 @@ Fitness is actively developed and welcomes real-world testing. Device support is
 
 Training and recovery guidance is intended to be evidence-informed and personalised, not medical advice. Missing or uncertain measurements should not be treated as verified data.
 
+## Exercise demonstrations
+
+The built-in Fitness trainer provides visual guidance alongside the workout steps. Below are examples of the actual offline illustration assets included in the Android app.
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/lateral-step-squat.webp" alt="Fitness trainer demonstrates the standing and squat phases of a lateral step squat" width="360"><br><b>Lateral step squat</b></td>
+    <td align="center"><img src="docs/screenshots/cat-cow.webp" alt="Fitness trainer demonstrates the two poses of cat-cow mobility" width="360"><br><b>Cat-cow mobility</b></td>
+  </tr>
+</table>
+
 ## Device interoperability
 
 Fitness aims to communicate directly with devices wherever their protocols permit it, instead of requiring a manufacturer's cloud for every operation.
