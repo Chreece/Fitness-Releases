@@ -1,9 +1,64 @@
 # Fitness Mobile for Android
 
-This repository distributes signed Android packages and update metadata. The Fitness application source and signing keys remain private.
+**Your training, health data and connected fitness equipment in one standalone, offline-first Android app.**
 
-[Android releases](https://github.com/Chreece/Fitness-Releases/releases)
+[Download Fitness for Android](https://github.com/Chreece/Fitness-Releases/releases/latest) · [Release history](https://github.com/Chreece/Fitness-Releases/releases) · [Report an issue](https://github.com/Chreece/Fitness-Releases/issues)
+
+## What is Fitness?
+
+Fitness is designed for people who want to understand their progress, plan sustainable training and use their existing sports devices without being tied to a single manufacturer's ecosystem. Whether you run, cycle indoors or outdoors, train for strength, or practise flexibility, the goal is to bring your workout planning, live sessions, health measurements and recovery together on your phone.
+
+The Android app is standalone. A Fitness server, Home Assistant installation, cloud account or companion watch is not required for its core training features. The aim is to expand local interoperability and bring as much of the broader Fitness feature set as possible to Android, while keeping optional online services separate.
+
+Fitness is actively developed and welcomes real-world testing. Device support is continually expanding.
+
+## What you can do
+
+| Area | Capabilities |
+| --- | --- |
+| **Plan your training** | Adaptive seven-day planning, longer-term training programs, running and cycling goals, strength and mobility sessions, custom workouts, favourites and an editable calendar. Plans take your preferences, available equipment, training locations, recent completed workouts and available recovery information into account. |
+| **Train live** | Guided exercise demonstrations, step timers, warm-ups, rests and cool-downs; structured and free workouts; sport-relevant live metrics from compatible sensors; fullscreen workout guidance. |
+| **Understand your progress** | Workout history, routes and maps where recorded, training trends, heart-rate and power zones, personal performance, activity, sleep, health and recovery summaries. Import available measurements from compatible devices, Health Connect and supported files/providers, with duplicate handling. |
+| **Build consistent habits** | Weekly points based on adherence to your personal targets, partial credit for progress, badges and optional reminders. The aim is consistency, not accumulating points by exercising more than planned. |
+| **Connect your equipment** | Bluetooth Low Energy (BLE), supported USB ANT+ adapters, compatible watches, heart-rate sensors, cycling sensors, indoor training equipment and other supported health devices such as scales. |
+| **Make training fit your home** | Optional Home Assistant connectivity using its REST API, workout status and controls, supported smart lighting for real-time visual feedback, music and TV presentation through compatible receivers. |
+| **Train together** | Optional Fitness Circle social features, sharing and challenges. Internet access is needed for hosted social features; personal training does not depend on them. |
+
+Training and recovery guidance is intended to be evidence-informed and personalised, not medical advice. Missing or uncertain measurements should not be treated as verified data.
+
+## Device interoperability
+
+Fitness aims to communicate directly with devices wherever their protocols permit it, instead of requiring a manufacturer's cloud for every operation.
+
+- **BLE and ANT+:** connect compatible heart-rate, speed/cadence and power sensors and indoor trainers for supported live readings. USB ANT+ requires a compatible Android device, adapter and connection (for example USB OTG).
+- **Garmin:** compatible devices have direct sync workflows for supported workout and health files, device information, selected settings and workout transfers. Supported watches can receive opt-in phone notifications through a continuous connection.
+- **Polar:** supported watches and sensors can provide live heart rate; compatible models have direct synchronization and phased workout/Favourite transfer workflows.
+- **Wear OS:** an optional Fitness companion supports compatible watch workflows.
+- **Other sources:** supported Bluetooth health devices, Health Connect and file/provider imports supplement direct device data. Metrics and available history vary by source.
+
+**Compatibility is model-, firmware- and transport-dependent.** Not every device exposes every measurement, supports writing workouts/settings, or permits two simultaneous connections. Some integrations are experimental and still need hardware confirmation. In particular, advanced trainer control, watch-calendar changes and write operations should only be used where supported and verified. Do not rely on an experimental write for an important existing workout or schedule. Fitness is independent of the manufacturers named above.
+
+## Get started
+
+1. Open the [latest Android release](https://github.com/Chreece/Fitness-Releases/releases/latest). Under **Assets**, download the full `Fitness-Mobile-<version>.apk` file, not the source-code ZIP, update manifest or individual `.bin` parts.
+2. Open the APK on your Android device and approve the installation. Android may ask you to allow installation from the app that opened the APK; only allow this for a download you trust from this repository.
+3. Open Fitness and follow the onboarding guide. Set up your profile, training preferences and equipment, then connect any devices or optional services that you want to use.
+4. You can start planning and recording workouts without pairing a watch or linking an online service.
+
+Existing users should use the **in-app updater** for subsequent signed updates and release notes. The updater supports incremental downloads; installation requires your approval. No GitHub token is required for public updates. Keep your existing installation when updating, rather than uninstalling and losing local app data.
+
+## Privacy and optional connectivity
+
+Personal workout history and settings are kept locally for standalone use. Optional integrations such as Health Connect, Home Assistant, online providers, Fitness Circle, updates and network-based media can require their own permissions or an internet/local-network connection. Enable only the integrations you want; granting access to one service does not automatically enable another. Features such as phone-notification forwarding are optional.
+
+This repository distributes signed Android packages and update metadata. The Fitness application source and signing keys remain private.
 
 The phone package is `org.chreece.fitness.app`. Its signing certificate SHA-256 is `0d7cc520c3cb20b1adb7212ccddf9c9d9f2c9397314c89c3027f50fd56d116d3`.
 
-Use the in-app updater for incremental downloads. Installation requires your approval. No GitHub token is required for public updates.
+## Feedback and testing
+
+Feedback from different Android devices, sports watches, sensors and indoor trainers is particularly welcome. If you encounter a problem or have a feature suggestion, please open an [issue in this repository](https://github.com/Chreece/Fitness-Releases/issues).
+
+When reporting a device issue, include the Fitness version, Android version, device model and firmware (if known), connection method (BLE, ANT+ or USB), what you tried, and what happened. Please remove personal health data, credentials, device identifiers, notification contents and unrelated logs from any public report.
+
+Thank you for helping improve Fitness and its device compatibility!
