@@ -1,31 +1,45 @@
 name: Capture Fitness Android documentation screenshots
 on:
   push:
-    branches: [docs-capture-fitness-android-0147]
+    branches: [docs-capture-fitness-android-0147-retry]
     paths: ['.github/workflows/docs-capture-android.yml']
 permissions:
   contents: write
 jobs:
   capture:
     runs-on: ubuntu-latest
-    timeout-minutes: 18
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            .github
+            docs
+          sparse-checkout-cone-mode: true
       - name: Boot a fresh Android emulator
         shell: bash
         run: |
           set -eu
           export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
-          if [ -e /dev/kvm ]; then sudo chmod 666 /dev/kvm; ACCEL=on; else ACCEL=off; fi
-          sdkmanager --install "platform-tools" "emulator" "system-images;android-35;google_apis;x86_64"
-          echo no | avdmanager create avd --force --name FitnessDocs --package "system-images;android-35;google_apis;x86_64" --device "pixel_6"
-          nohup emulator -avd FitnessDocs -no-window -no-audio -no-snapshot -wipe-data -gpu swiftshader_indirect -accel "$ACCEL" -cores 4 -memory 4096 > /tmp/fitness-emulator.log 2>&1 &
-          timeout 420 adb wait-for-device
-          for i in $(seq 1 90); do
-            [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break
-            sleep 4
+          echo "Runner resources:"
+          nproc; free -m; df -h "$ANDROID_HOME"
+          if [ -e /dev/kvm ]; then sudo chmod 666 /dev/kvm; fi
+          emulator -version
+          emulator -accel-check || true
+          sdkmanager --install "system-images;android-30;google_apis;x86_64"
+          echo no | avdmanager create avd --force --name FitnessDocs --package "system-images;android-30;google_apis;x86_64" --device "pixel_6"
+          adb start-server
+          trap 'tail -100 /tmp/fitness-emulator.log || true; adb devices -l || true' ERR
+          nohup emulator -avd FitnessDocs -port 5554 -no-window -no-audio -no-snapshot -no-boot-anim -camera-back none -camera-front none -gpu swiftshader -feature -Vulkan -cores 2 -memory 3072 -partition-size 4096 > /tmp/fitness-emulator.log 2>&1 &
+          PID=$!
+          READY=0
+          for i in $(seq 1 120); do
+            if ! kill -0 "$PID" 2>/dev/null; then echo "Emulator exited before boot"; tail -100 /tmp/fitness-emulator.log; exit 1; fi
+            if [ "$(timeout 5 adb -s emulator-5554 shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)" = 1 ]; then READY=1; break; fi
+            if [ $((i % 12)) = 0 ]; then adb devices -l; tail -10 /tmp/fitness-emulator.log; fi
+            sleep 5
           done
-          test "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1
+          test "$READY" = 1
           adb shell wm size 1080x2340
           adb shell wm density 440
           adb shell settings put global window_animation_scale 0
@@ -37,7 +51,7 @@ jobs:
         run: |
           set -eu
           export PATH="$ANDROID_HOME/platform-tools:$PATH"
-          curl -fsSL --retry 3 'https://api.github.com/repos/Chreece/Fitness-Releases/releases/assets/973017048' -o /tmp/Fitness.apk
+          curl -fsSL --retry 3 -H 'Accept: application/octet-stream' 'https://api.github.com/repos/Chreece/Fitness-Releases/releases/assets/973017048' -o /tmp/Fitness.apk
           echo '15f076d321d69b99f0bf428a4ad65126fcfe5388adb71187d5f50b9f7615a027  /tmp/Fitness.apk' | sha256sum -c -
           adb install -g /tmp/Fitness.apk
           adb shell svc wifi disable
@@ -62,10 +76,10 @@ jobs:
         shell: bash
         run: |
           set -eu
-          test "$GITHUB_REF" = 'refs/heads/docs-capture-fitness-android-0147'
+          test "$GITHUB_REF" = 'refs/heads/docs-capture-fitness-android-0147-retry'
           test -n "$(find docs/screenshots/candidates -name '*.png' -print -quit)"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add docs/screenshots/candidates/*.png
           git commit -m "Capture actual Fitness screenshots from clean offline emulator"
-          git push origin HEAD:refs/heads/docs-capture-fitness-android-0147
+          git push origin HEAD:refs/heads/docs-capture-fitness-android-0147-retry
