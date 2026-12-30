@@ -1,5 +1,7 @@
 # Fitness Mobile for Android
 
+<p align="center"><img src="docs/screenshots/fitness-icon.png" alt="Fitness app logo" width="144"></p>
+
 **Your training, health data and connected fitness equipment in one standalone, offline-first Android app.**
 
 [Download Fitness for Android](https://github.com/Chreece/Fitness-Releases/releases/latest) · [Release history](https://github.com/Chreece/Fitness-Releases/releases) · [Report an issue](https://github.com/Chreece/Fitness-Releases/issues)
