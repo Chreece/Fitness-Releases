@@ -2,10 +2,10 @@
   "format": "fitness-wear-v1",
   "channel": "beta",
   "package": "org.chreece.fitness.app",
-  "versionName": "0.8.159",
-  "versionCode": 1229,
-  "size": 8813190,
-  "sha256": "b3cefec6cf114d0af9890ce6a976ea0a7a934354bd3e8e55748ece2e6adad8c1",
+  "versionName": "0.8.160",
+  "versionCode": 1230,
+  "size": 8977030,
+  "sha256": "09d80e22cedbd156bb6d30981d7a10a81fd9f859bb340ed659dad4ebc6223c79",
   "parts": [
     {
       "blob": "ed9c0d3ef6d3dbc375d4eaf9df503f79c0b81771",
@@ -63,39 +63,44 @@
       "sha256": "3aef1c70f07fd6785da41aa1e8416a34f1e305c453d3a98670d41800eeea0a57"
     },
     {
-      "blob": "54132ecc61700d3de818cd850d67ddcac2736048",
+      "blob": "a5249697241fefbe2ab17ad3e61596933eb09622",
       "size": 491520,
-      "sha256": "a502ef9ec103e2530138c1e9e881f219449449e645d709ebec32b81da35bdae2"
+      "sha256": "14592d13797084adc5ee31bb5750c322de0f5f7bb717bbdb60b5fd6e0ba8ae5b"
     },
     {
-      "blob": "2f5ab434cba9362edea226fd4b2ec2d53383b62a",
+      "blob": "915e3005d6d61b21293f232d4fb69bea4cddc268",
       "size": 491520,
-      "sha256": "a3da94a9880b45244ca8fb2104b21172c788cc28a2c287d607d181e9175262f3"
+      "sha256": "273eed80c4370e1c936ebc2b42843dd755f005fe869e3459fcec7725649feb33"
     },
     {
-      "blob": "2a78dce5b24ff33ca1a26d8d20c2cc64d2877206",
+      "blob": "31ba66c1d874b077d2f01a1d4e51dfb759fd2db1",
       "size": 491520,
-      "sha256": "20633ce05c16c8efbf16c3f6a322cb68a4cb9174d626cf1dcae55f6ed9d8d44c"
+      "sha256": "bc7886055a6015c27f7126c3cf568de0ca70b39ffa0aa1394da9e399bf087145"
     },
     {
-      "blob": "92c3617216fa3d8ec6a7196fcbe6dd6d6be75dcb",
+      "blob": "2eb99b256c7dd7cec140e1f92b13dbb40d9f4233",
       "size": 491520,
-      "sha256": "5a3af7ad7f3fff53cfe115c173807d5374cf78d1909a851d9562b55c742d921e"
+      "sha256": "804c5053fd04e123cfb47731e52f397527094638eeec4c6b1e862b0b04f999ac"
     },
     {
-      "blob": "23687af8a88937eb058fd1dea47adb9ecf75d086",
+      "blob": "9abf9d5aee430fd8d7b8dfc57ed3353a1c70d017",
       "size": 491520,
-      "sha256": "3857eae63875b5104262f324dcc9165657d85fe414f5bc689b26c19748a164e6"
+      "sha256": "4d878bbb19541d6d18867e62593f8f431ed914ea6b5acb094435dcf613cd09dd"
     },
     {
-      "blob": "1f05577c10313c20712762de702001ff025cef7f",
+      "blob": "660f557173c1e66ff95e873d8dc47ea5b202eb70",
       "size": 491520,
-      "sha256": "7b9b98fb0df46c9bd597256537e3d6d0c91c84425bc870a085076242c92bc363"
+      "sha256": "d8d8aea2c105cf9a762efeb2916a203e83f298949fc4246ed55ced22529ce813"
     },
     {
-      "blob": "0ad39f348ce7c62d214305b7335c6aa119372126",
-      "size": 457350,
-      "sha256": "dcfc6d71d775f3ec5a872ab6401d67168a5441c35bd2397b380af733e17f1f66"
+      "blob": "87b53c9a046577c6cdeee800fec961bb150605d1",
+      "size": 491520,
+      "sha256": "7296c68a0ab4eedd1fc2eaad751bc10b3a50941b6edd7215be68b36050924113"
+    },
+    {
+      "blob": "db2ec615a216bec09b99181b76cafa5d924cd7ed",
+      "size": 129670,
+      "sha256": "2770d50f9bb70ae917815ad2941a742cc9f9d8e89c79ce587b79844ecc14fc4d"
     }
   ]
 }
