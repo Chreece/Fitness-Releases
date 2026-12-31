@@ -68,6 +68,14 @@ Existing users should use the **in-app updater** for subsequent signed updates a
 
 For independent workouts, assign your compatible sensors under **Settings → Workout sensors** on the watch. You can set a sport-specific connection wait before recording starts. Pair the phone and watch inside Fitness to send workouts and import saved sessions. Optional internet workout sync must be enabled on both devices; nearby approval is still required. Sensor and transfer behaviour depends on the hardware and firmware, and real-device feedback is welcome.
 
+#### Direct watch health and sleep
+
+From version 0.8.156, update both phone and watch. On the watch, select your approved phone in **Sync with phone**, then open **Health & sleep** and enable sync. Grant the relevant activity and sensor permissions.
+
+Supported health measurements, such as steps, distance and heart rate, and available sleep intervals collected after opt-in can sync to your approved nearby phone without Fitbit or Health Connect. This is separate from optional internet sync for saved workouts. Collection uses system-managed passive sensor batches and defers background transfer during workouts or low battery. Previous nights are not backfilled.
+
+Sleep duration and available measurements depend on device capabilities and permissions. Optional sleep phases are experimental estimates, not clinically validated or verified for every watch; missing data is not invented.
+
 ## Privacy and optional connectivity
 
 Personal workout history and settings are kept locally for standalone use. Optional integrations such as Health Connect, Home Assistant, online providers, Fitness Circle, updates and network-based media can require their own permissions or an internet/local-network connection. Enable only the integrations you want; granting access to one service does not automatically enable another. Features such as phone-notification forwarding are optional.
