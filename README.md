@@ -46,7 +46,7 @@ Fitness aims to communicate directly with devices wherever their protocols permi
 - **BLE and ANT+:** connect compatible heart-rate, speed/cadence and power sensors and indoor trainers for supported live readings. USB ANT+ requires a compatible Android device, adapter and connection (for example USB OTG).
 - **Garmin:** compatible devices have direct sync workflows for supported workout and health files, device information, selected settings and workout transfers. Supported watches can receive opt-in phone notifications through a continuous connection.
 - **Polar:** supported watches and sensors can provide live heart rate; compatible models have direct synchronization and phased workout/Favourite transfer workflows.
-- **Wear OS:** an optional Fitness companion supports compatible watch workflows.
+- **Wear OS:** an optional companion can receive planned workouts, record independently on the watch, connect to compatible Bluetooth workout sensors (including heart-rate straps, foot pods and power meters), and sync saved sessions back to the phone. Nearby transfer is supported; optional internet sync uses the Wear OS Data Layer when both devices are reachable.
 - **Other sources:** supported Bluetooth health devices, Health Connect and file/provider imports supplement direct device data. Metrics and available history vary by source.
 
 **Compatibility is model-, firmware- and transport-dependent.** Not every device exposes every measurement, supports writing workouts/settings, or permits two simultaneous connections. Some integrations are experimental and still need hardware confirmation. In particular, advanced trainer control, watch-calendar changes and write operations should only be used where supported and verified. Do not rely on an experimental write for an important existing workout or schedule. Fitness is independent of the manufacturers named above.
@@ -59,6 +59,14 @@ Fitness aims to communicate directly with devices wherever their protocols permi
 4. You can start planning and recording workouts without pairing a watch or linking an online service.
 
 Existing users should use the **in-app updater** for subsequent signed updates and release notes. The updater supports incremental downloads; installation requires your approval. No GitHub token is required for public updates. Keep your existing installation when updating, rather than uninstalling and losing local app data.
+
+### Optional Wear OS companion
+
+- For the first watch installation, or when upgrading from a watch build earlier than 0.8.153, download the signed `Fitness-Wear-<version>.apk` from the [release assets](https://github.com/Chreece/Fitness-Releases/releases/latest). Install it **on your watch** using [Wear OS wireless debugging](https://developer.android.com/training/wearables/get-started/debug-wifi), not on your phone. The phone and watch have separate packages; updating the phone does not automatically replace the watch app.
+- From version 0.8.153 onward, open **Settings → App updates** on the watch to select Stable or Beta and check for updates. Enable update notifications if you want alerts. Alternatively, open **App updates → Update watch** on a nearby paired phone to request a check on the watch's selected channel.
+- If a newer version is available, choose **Download and install** on the watch and approve the system installer. Internet access is required; switching channels does not downgrade an installed version. If installation is blocked by the watch, use the signed watch APK and wireless debugging again.
+
+For independent workouts, assign your compatible sensors under **Settings → Workout sensors** on the watch. You can set a sport-specific connection wait before recording starts. Pair the phone and watch inside Fitness to send workouts and import saved sessions. Optional internet workout sync must be enabled on both devices; nearby approval is still required. Sensor and transfer behaviour depends on the hardware and firmware, and real-device feedback is welcome.
 
 ## Privacy and optional connectivity
 
