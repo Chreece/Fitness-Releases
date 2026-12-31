@@ -2,10 +2,10 @@
   "format": "fitness-wear-v1",
   "channel": "stable",
   "package": "org.chreece.fitness.app",
-  "versionName": "0.8.174",
-  "versionCode": 1244,
+  "versionName": "0.8.175",
+  "versionCode": 1245,
   "size": 4930685,
-  "sha256": "c2c2847c56e8cbc9d58c157cf0bcc30d64be812f4e0c1b20070df0b3ae1628e3",
+  "sha256": "49c2a11c37824f8495622ee53020191e4eb2fd10588515728285f411aef7aed4",
   "parts": [
     {
       "blob": "2ce4c9c098ad4e1440092483ac867295d006485b",
@@ -53,14 +53,14 @@
       "sha256": "3f087105026927a3051bdc13d5420306033ac0d15e690de546c1bfb5345c7004"
     },
     {
-      "blob": "002a08683ba0c273d50d07595742de12184cf300",
+      "blob": "ba00bb1e927e9472825c26dd6baf25f2a21e5e2a",
       "size": 491520,
-      "sha256": "098d975e0ec158ce92324eb17a5f456237a22b371b158737bf43e84c0b7a865e"
+      "sha256": "d22ba0f4d3c75969c2640a64f184c6ac3e032119af276628fabb2479fd0901c1"
     },
     {
-      "blob": "55f69ecd3633a2da8a291ed862408c0adaf0a26c",
+      "blob": "189a834397db66dce8e5502486fe3d7d4795f81c",
       "size": 15485,
-      "sha256": "59c0bdf4366cc20a476875111ce01086ecaf4cb4f78ef9b8a5c1c058329fbcbf"
+      "sha256": "70700913f624105e59a06881d137404fbfd4572363b6fa81422bc71d0dc217c5"
     }
   ]
 }
