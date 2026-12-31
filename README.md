@@ -81,6 +81,8 @@ Sleep duration and available measurements depend on device capabilities and perm
 From 0.8.159, the watch's seven-day plan comes from the approved nearby phone, with the most recently synchronized plan available offline. The watch also has a Health dashboard and optional **Fitness Health** Tile. On Pixel Watch, open the Tile picker by holding an existing Tile, tap the add control, and choose Fitness Health ([Google's guide](https://support.google.com/googlepixelwatch/answer/12662644)). Displayed measurements depend on device capabilities and permissions.
 
 
+From 0.8.160, compatible watch faces also offer individual Fitness health complications. Edit a supported text complication slot and look for the **Fitness · Steps**, **Fitness · Heart rate** and other Fitness entries. These are separate from the Fitness Health Tile, and available readings are based on cached watch measurements.
+
 ## Privacy and optional connectivity
 
 Personal workout history and settings are kept locally for standalone use. Optional integrations such as Health Connect, Home Assistant, online providers, Fitness Circle, updates and network-based media can require their own permissions or an internet/local-network connection. Enable only the integrations you want; granting access to one service does not automatically enable another. Features such as phone-notification forwarding are optional.
