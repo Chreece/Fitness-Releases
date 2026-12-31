@@ -66,15 +66,20 @@ Full APK releases provide first-install packages and may be older than the curre
 - From version 0.8.153 onward, open **Settings → App updates** on the watch to select Stable or Beta and check for updates. Enable update notifications if you want alerts. Alternatively, open **App updates → Update watch** on a nearby paired phone to request a check on the watch's selected channel.
 - If a newer version is available, choose **Download and install** on the watch and approve the system installer. Internet access is required; switching channels does not downgrade an installed version. If installation is blocked by the watch, use the signed watch APK and wireless debugging again.
 
+**First installation using only an Android phone:** a third-party sideloading tool such as Wear Installer 2 is an alternative to computer-based ADB. Follow the [developer's setup guide](https://freepoc.org/wear-installer-2-help-page/) on a trusted local Wi-Fi network. On Wear OS 4 or later, enable ADB and wireless debugging on the watch. Enter the watch's IP in Wear Installer 2 and confirm with **Done**. In the phone app, select **Pair with watch → Enable**, then initiate pairing from the watch and enter its temporary pairing code and port in Wear Installer 2. Wait until pairing succeeds. Next, use the separate connection port shown on the watch's main wireless debugging screen and select the downloaded watch APK via **Custom APK**. If the watch has no ADB-paired device yet, resolve the pairing step before attempting APK installation. Disable both debugging settings when finished.
+
 For independent workouts, assign your compatible sensors under **Settings → Workout sensors** on the watch. You can set a sport-specific connection wait before recording starts. Pair the phone and watch inside Fitness to send workouts and import saved sessions. Optional internet workout sync must be enabled on both devices; nearby approval is still required. Sensor and transfer behaviour depends on the hardware and firmware, and real-device feedback is welcome.
 
 #### Direct watch health and sleep
 
-From version 0.8.156, update both phone and watch. On the watch, select your approved phone in **Sync with phone**, then open **Health & sleep** and enable sync. Grant the relevant activity and sensor permissions.
+From version 0.8.156, update both phone and watch. On the watch, select your approved phone in **Sync with phone**, then open **Health & sleep** and enable sync (from 0.8.159, under **Health**). Grant the relevant activity and sensor permissions.
 
 Supported health measurements, such as steps, distance and heart rate, and available sleep intervals collected after opt-in can sync to your approved nearby phone without Fitbit or Health Connect. This is separate from optional internet sync for saved workouts. Collection uses system-managed passive sensor batches and defers background transfer during workouts or low battery. Previous nights are not backfilled.
 
 Sleep duration and available measurements depend on device capabilities and permissions. Optional sleep phases are experimental estimates, not clinically validated or verified for every watch; missing data is not invented.
+
+From 0.8.159, the watch's seven-day plan comes from the approved nearby phone, with the most recently synchronized plan available offline. The watch also has a Health dashboard and optional **Fitness Health** Tile. On Pixel Watch, open the Tile picker by holding an existing Tile, tap the add control, and choose Fitness Health ([Google's guide](https://support.google.com/googlepixelwatch/answer/12662644)). Displayed measurements depend on device capabilities and permissions.
+
 
 ## Privacy and optional connectivity
 
