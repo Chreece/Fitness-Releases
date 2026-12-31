@@ -2,10 +2,10 @@
   "format": "fitness-wear-v1",
   "channel": "beta",
   "package": "org.chreece.fitness.app",
-  "versionName": "0.8.155",
-  "versionCode": 1225,
-  "size": 6769228,
-  "sha256": "ee5f95d8793fd8765b56ad738cff960b3a6f88347a2945ae544ea981d55a9c3f",
+  "versionName": "0.8.156",
+  "versionCode": 1226,
+  "size": 8034892,
+  "sha256": "27dee6cdea36e89bb8b1e0489d55895238a5b91339d7c321a241765c2170e0f6",
   "parts": [
     {
       "blob": "ed9c0d3ef6d3dbc375d4eaf9df503f79c0b81771",
@@ -63,19 +63,34 @@
       "sha256": "3aef1c70f07fd6785da41aa1e8416a34f1e305c453d3a98670d41800eeea0a57"
     },
     {
-      "blob": "142de8b90b647edf4700fb7da8c7481080cb4ea2",
+      "blob": "9bea6919856f4a1e912126387bdb0192356ef55b",
       "size": 491520,
-      "sha256": "5a1254653ecb3a9380898edcbed845293675fcc527ee48e93166c80ab8f7f7c9"
+      "sha256": "f9399c8ad1e11b38b1954a8cf8e9dcb8c67e00fad3ca154e4536a5396f0def92"
     },
     {
-      "blob": "ce6f697206db60dc265422b6edb2267df9bebad4",
+      "blob": "2a608509cb49b24ad376435e3d558fd4f90cbb27",
       "size": 491520,
-      "sha256": "8a09b9f864dae46a3853ec6c8f1c54092d3c302f3bf99cf886036473c364fed1"
+      "sha256": "65a92c8bb1d41c771eb668238d9f766114e59546382cacd44468ec1cef022321"
     },
     {
-      "blob": "32c33e5790545340bec3f154994ef94e241bdbca",
-      "size": 379468,
-      "sha256": "ab555b22b6958cfdcdcd8cc90f8cc50f6eca167b1b49778165f26b4304581b12"
+      "blob": "d047e38af1d9b7d4d58b0dd07a8995174cf2e0db",
+      "size": 491520,
+      "sha256": "6a19cf2955d6b7c780b2e39374fe4ae79341c4881a6b5ba3f96a90977e4ad76b"
+    },
+    {
+      "blob": "a0663d6fbc842288776e4751847d866ae178a909",
+      "size": 491520,
+      "sha256": "8d3039cebe059be8fe91a0c92d2a1e479768804f61656e048a25325df3110d93"
+    },
+    {
+      "blob": "c57b95eb72079f02524e67a64e5c9b075f425c54",
+      "size": 491520,
+      "sha256": "4d0a2d91c851f32c6602a69d68daa325029da5a1b6cef0a305cb3c00f1d2a721"
+    },
+    {
+      "blob": "ccfb6516628eef4566da216cae6e32aa1cce6356",
+      "size": 170572,
+      "sha256": "d7c9fe736f7fb89ccbacfafb87e6ee913bf5c5f9c7bac31f28ffcbcc2682ccc7"
     }
   ]
 }
