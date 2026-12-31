@@ -4,7 +4,7 @@
 
 **Your training, health data and connected fitness equipment in one standalone, offline-first Android app.**
 
-[Download Fitness for Android](https://github.com/Chreece/Fitness-Releases/releases/latest) · [Release history](https://github.com/Chreece/Fitness-Releases/releases) · [Report an issue](https://github.com/Chreece/Fitness-Releases/issues)
+[Install Fitness for Android](#get-started) · [Release history](https://github.com/Chreece/Fitness-Releases/releases) · [Report an issue](https://github.com/Chreece/Fitness-Releases/issues)
 
 ## What is Fitness?
 
@@ -53,16 +53,16 @@ Fitness aims to communicate directly with devices wherever their protocols permi
 
 ## Get started
 
-1. Open the [latest Android release](https://github.com/Chreece/Fitness-Releases/releases/latest). Under **Assets**, download the full `Fitness-Mobile-<version>.apk` file, not the source-code ZIP, update manifest or individual `.bin` parts.
+1. Open the [Releases page](https://github.com/Chreece/Fitness-Releases/releases). Under **Assets**, download a full `Fitness-Mobile-<version>.apk` file, not the source-code ZIP, update manifest or individual `.bin` parts. If you cannot find a full installer, use the [0.8.153 first-install release](https://github.com/Chreece/Fitness-Releases/releases/tag/v0.8.153), which includes both phone and watch APKs.
 2. Open the APK on your Android device and approve the installation. Android may ask you to allow installation from the app that opened the APK; only allow this for a download you trust from this repository.
 3. Open Fitness and follow the onboarding guide. Set up your profile, training preferences and equipment, then connect any devices or optional services that you want to use.
 4. You can start planning and recording workouts without pairing a watch or linking an online service.
 
-Existing users should use the **in-app updater** for subsequent signed updates and release notes. The updater supports incremental downloads; installation requires your approval. No GitHub token is required for public updates. Keep your existing installation when updating, rather than uninstalling and losing local app data.
+Full APK releases provide first-install packages and may be older than the current in-app version. After installing, use **App updates** on your phone to check the Stable channel for the current signed update. Existing users should also use the **in-app updater** for subsequent signed updates and release notes. The updater supports incremental downloads; installation requires your approval. No GitHub token is required for public updates. Keep your existing installation when updating, rather than uninstalling and losing local app data.
 
 ### Optional Wear OS companion
 
-- For the first watch installation, or when upgrading from a watch build earlier than 0.8.153, download the signed `Fitness-Wear-<version>.apk` from the [release assets](https://github.com/Chreece/Fitness-Releases/releases/latest). Install it **on your watch** using [Wear OS wireless debugging](https://developer.android.com/training/wearables/get-started/debug-wifi), not on your phone. The phone and watch have separate packages; updating the phone does not automatically replace the watch app.
+- For the first watch installation, or when upgrading from a watch build earlier than 0.8.153, download the signed `Fitness-Wear-<version>.apk` from the [Releases page](https://github.com/Chreece/Fitness-Releases/releases) or the first-install release linked above. Install it **on your watch** using [Wear OS wireless debugging](https://developer.android.com/training/wearables/get-started/debug-wifi), not on your phone. The phone and watch have separate APKs; updating the phone does not automatically replace the watch app.
 - From version 0.8.153 onward, open **Settings → App updates** on the watch to select Stable or Beta and check for updates. Enable update notifications if you want alerts. Alternatively, open **App updates → Update watch** on a nearby paired phone to request a check on the watch's selected channel.
 - If a newer version is available, choose **Download and install** on the watch and approve the system installer. Internet access is required; switching channels does not downgrade an installed version. If installation is blocked by the watch, use the signed watch APK and wireless debugging again.
 
