@@ -14,6 +14,10 @@ The Android app is standalone. A Fitness server, Home Assistant installation, cl
 
 Fitness is actively developed and welcomes real-world testing. Device support is continually expanding.
 
+## App screenshots
+
+<p align="center"><img src="docs/screenshots/fitness-0202-overview.png" alt="Fitness Android Overview showing Today, Week and Summary navigation, recovery guide, start workout and calendar" width="270"><br><em>Fresh-install Overview in Fitness Mobile 0.8.202, captured on an Android emulator before importing any personal workout history.</em></p>
+
 ## What you can do
 
 | Area | Capabilities |
