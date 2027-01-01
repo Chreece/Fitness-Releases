@@ -33,7 +33,13 @@ jobs:
               subprocess.run(["gh","release","download","v"+base,"-p",apk],check=True)
               prior=open(apk,"rb")
           with path.open('wb') as f:
-              for sha in p["parts"]:
+              if p.get("format") == "FIT1":
+                  from assemble_update import assemble
+                  assemble(m,prior,p["baseSha256"],f)
+                  f.flush()
+                  with path.open('rb') as signed:
+                      h=hashlib.file_digest(signed,"sha256")
+              for sha in p.get("parts",[]):
                   if isinstance(sha,list):
                       offset,length=sha
                       assert offset>=0 and 0<length<=m["size"]
