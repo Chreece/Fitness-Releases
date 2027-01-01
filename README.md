@@ -53,7 +53,7 @@ Fitness aims to communicate directly with devices wherever their protocols permi
 
 ## Get started
 
-1. [Download Fitness Mobile 0.8.195](https://github.com/Chreece/Fitness-Releases/releases/download/v0.8.195/Fitness-Mobile-0.8.195.apk) or choose the latest phone APK on the [Releases page](https://github.com/Chreece/Fitness-Releases/releases/latest).
+1. [Download Fitness Mobile 0.8.196](https://github.com/Chreece/Fitness-Releases/releases/download/v0.8.196/Fitness-Mobile-0.8.196.apk) or choose the latest phone APK on the [Releases page](https://github.com/Chreece/Fitness-Releases/releases/latest).
 2. Open the APK on your Android device and approve the installation. Android may ask you to allow installation from the app that opened the APK; only allow this for a download you trust from this repository.
 3. Open Fitness and follow the onboarding guide. Set up your profile, training preferences and equipment, then connect any devices or optional services that you want to use.
 4. You can start planning and recording workouts without pairing a watch or linking an online service.
@@ -64,7 +64,7 @@ Full APK releases provide first-install packages and may be older than the curre
 
 ### Optional Wear OS companion
 
-- For the first watch installation, or when upgrading from a watch build earlier than 0.8.153, download the signed `Fitness-Wear-<version>.apk` from the [Releases page](https://github.com/Chreece/Fitness-Releases/releases) or [download the 0.8.195 watch APK](https://github.com/Chreece/Fitness-Releases/releases/download/v0.8.195/Fitness-Wear-0.8.195.apk). Install it **on your watch** using [Wear OS wireless debugging](https://developer.android.com/training/wearables/get-started/debug-wifi), not on your phone. The phone and watch have separate APKs; updating the phone does not automatically replace the watch app.
+- For the first watch installation, or when upgrading from a watch build earlier than 0.8.153, download the signed `Fitness-Wear-<version>.apk` from the [Releases page](https://github.com/Chreece/Fitness-Releases/releases) or [download the 0.8.196 watch APK](https://github.com/Chreece/Fitness-Releases/releases/download/v0.8.196/Fitness-Wear-0.8.196.apk). Install it **on your watch** using [Wear OS wireless debugging](https://developer.android.com/training/wearables/get-started/debug-wifi), not on your phone. The phone and watch have separate APKs; updating the phone does not automatically replace the watch app.
 - From version 0.8.153 onward, open **Settings → App updates** on the watch to select Stable or Beta and check for updates. Enable update notifications if you want alerts. Alternatively, open **App updates → Update watch** on a nearby paired phone to request a check on the watch's selected channel.
 - With Fitness 0.8.191 or later installed on the watch, **Update watch** on Android starts the download, verification and installation on a nearby watch. Allow Fitness notifications and installation access on the watch first. If Wear OS asks for confirmation, tap the watch notification and approve. Finish any workout before updating. An older watch may still need **Download and install** on the watch for this first upgrade.
 - The phone shows Wear OS options for connected watches and watches linked in Fitness. If you have just connected a watch, reopen Fitness and the update menu. Apple Watch, Garmin and Polar controls remain separate.
