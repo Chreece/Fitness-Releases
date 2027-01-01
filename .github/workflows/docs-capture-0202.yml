@@ -1,0 +1,186 @@
+name: Capture Fitness documentation screenshots
+on:
+  push:
+    branches: ['docs-capture-fitness-0202']
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - name: Fetch and verify published APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download v0.8.202 --repo Chreece/Fitness-Releases --pattern 'Fitness-Mobile-0.8.202.apk' --dir /tmp
+          echo 'dbacd3de2ac5ac4c7e54b327c2ce7a6418a22de2d2d3dde0ef3988f0fb1673e9  /tmp/Fitness-Mobile-0.8.202.apk' | sha256sum -c -
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs /tmp/Fitness-Mobile-0.8.202.apk | grep -Fx 'Signer #1 certificate SHA-256 digest: 0d7cc520c3cb20b1adb7212ccddf9c9d9f2c9397314c89c3027f50fd56d116d3'
+      - name: Enable emulator acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Prepare disposable UI capture
+        run: |
+          cat > /tmp/fitness-capture.py <<'PY'
+          from pathlib import Path
+          import re, subprocess, time, xml.etree.ElementTree as ET
+          
+          PKG = "org.chreece.fitness.app"
+          out = Path("phone-previews")
+          out.mkdir(exist_ok=True)
+          
+          def adb(*args, binary=False):
+              return subprocess.check_output(["adb",*args], timeout=30, text=not binary)
+          
+          def nodes():
+              for _ in range(4):
+                  try:
+                      adb("shell","rm","-f","/sdcard/capture.xml")
+                      adb("shell","uiautomator","dump","/sdcard/capture.xml")
+                      return list(ET.fromstring(adb("shell","cat","/sdcard/capture.xml")).iter("node"))
+                  except (subprocess.SubprocessError, ET.ParseError):
+                      time.sleep(.6)
+              return []
+          
+          def labels(ns):
+              return {s for n in ns for s in (n.get("text",""),n.get("content-desc","")) if s}
+          
+          def find(ns, text):
+              return next((n for n in ns if text.casefold() in (n.get("text","").casefold(),n.get("content-desc","").casefold())),None)
+          
+          def press(n):
+              x,y,x2,y2 = map(int,re.findall(r"\d+",n.get("bounds","")))
+              adb("shell","input","tap",str((x+x2)//2),str((y+y2)//2))
+              time.sleep(.8)
+          
+          def wait(text, seconds=18, scroll=False):
+              deadline=time.monotonic()+seconds
+              while time.monotonic()<deadline:
+                  ns=nodes()
+                  n=find(ns,text)
+                  if n is not None:
+                      return n
+                  if scroll:
+                      a=next((x for x in ns if x.get("class")=="android.widget.ScrollView" and x.get("scrollable")=="true"),None)
+                      if a is not None:
+                          x,y,x2,y2=map(int,re.findall(r"\d+",a.get("bounds","")))
+                          adb("shell","input","swipe",str((x+x2)//2),str(y2-30),str((x+x2)//2),str(y+35),"350")
+                  time.sleep(.4)
+              raise RuntimeError("Could not locate "+text)
+          
+          def tap(text,seconds=18,scroll=False):
+              press(wait(text,seconds,scroll))
+          
+          def launch():
+              adb("shell","am","start","-W","-n",PKG+"/org.chreece.fitness.MainActivity")
+              deadline=time.monotonic()+75
+              while time.monotonic()<deadline:
+                  ns=nodes()
+                  t=labels(ns)
+                  if "Viewing full screen" in t:
+                      n=find(ns,"Got it")
+                  elif "Welcome to Fitness" in t:
+                      n=find(ns,"Not now")
+                  elif any("Quickstep" in x and "responding" in x for x in t):
+                      n=find(ns,"Wait")
+                  elif any("Fitness" in x and "notifications" in x.lower() for x in t):
+                      n=next((x for x in ns if x.get("resource-id","").endswith(":id/permission_allow_button")),None)
+                  elif "Overview" in t and ("Profile settings" in t or "Settings" in t):
+                      return
+                  else:
+                      n=None
+                  if n is not None: press(n)
+                  time.sleep(.5)
+              raise RuntimeError("Overview did not appear; last visible controls: "+repr(sorted(labels(nodes()))))
+          
+          def reset():
+              adb("shell","am","force-stop",PKG)
+              launch()
+          
+          def screenshot(name, proof):
+              wait(proof,20)
+              time.sleep(1)
+              ns=nodes()
+              if not any(n.get("package")==PKG for n in ns):
+                  raise RuntimeError("Not a Fitness window")
+              (out/(name+".png")).write_bytes(adb("exec-out","screencap","-p",binary=True))
+              print("Captured",name,flush=True)
+          
+          def attempt(name, f):
+              try:
+                  reset()
+                  f()
+              except Exception as e:
+                  print(name,"not captured:",str(e),flush=True)
+          
+          def profile():
+              tap("Profile settings")
+          
+          def calendar():
+              tap("Settings")
+              tap("Workout calendar",scroll=True)
+              screenshot("calendar","Today")
+          
+          def planner():
+              profile()
+              tap("7-day plan",scroll=True)
+              screenshot("adaptive-plan","7-day plan")
+          
+          def trainer():
+              profile()
+              tap("Exercises",scroll=True)
+              tap("Exercise library",scroll=True)
+              tap("Search exercises")
+              adb("shell","input","text","bodyweight_001")
+              if "mInputShown=true" in adb("shell","dumpsys","input_method"):
+                  adb("shell","input","keyevent","4")
+              tap("Bodyweight Squat")
+              screenshot("exercise-trainer","Fitness trainer")
+          
+          def workout():
+              tap("Start workout",scroll=True)
+              wait("Workout recorder",20)
+              screenshot("workout-setup","Workout recorder")
+              tap("Start workout",scroll=True)
+              tap("Walking")
+              tap("OK")
+              wait("Pause",25)
+              screenshot("live-workout","Pause")
+              tap("Pause")
+              tap("Save workout",scroll=True)
+              wait("Workout details",30)
+              screenshot("workout-details","Workout details")
+          
+          adb("shell","input","keyevent","KEYCODE_WAKEUP")
+          adb("shell","wm","dismiss-keyguard")
+          adb("shell","settings","put","global","airplane_mode_on","1")
+          adb("shell","svc","wifi","disable")
+          adb("shell","svc","data","disable")
+          adb("shell","pm","grant",PKG,"android.permission.POST_NOTIFICATIONS")
+          launch()
+          screenshot("overview","Overview")
+          attempt("calendar",calendar)
+          attempt("adaptive plan",planner)
+          attempt("exercise trainer",trainer)
+          attempt("live workout",workout)
+          if len(list(out.glob("*.png")))<2:
+              raise SystemExit("Fewer than two validated app screens captured")
+          PY
+      - uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
+        with:
+          api-level: 35
+          arch: x86_64
+          profile: pixel_6
+          disk-size: 4G
+          emulator-boot-timeout: 360
+          disable-animations: true
+          script: adb install /tmp/Fitness-Mobile-0.8.202.apk && python3 /tmp/fitness-capture.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: fitness-0202-docs-previews
+          path: phone-previews/*.png
+          retention-days: 3
+          if-no-files-found: warn
