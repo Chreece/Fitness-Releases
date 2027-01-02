@@ -16,7 +16,7 @@ Fitness is actively developed and welcomes real-world testing. Device support is
 
 ## App screenshots
 
-<p align="center"><img src="docs/screenshots/fitness-0202-overview.png" alt="Fitness Android Overview showing Today, Week and Summary navigation, recovery guide, start workout and calendar" width="270"><br><em>Fresh-install Overview in Fitness Mobile 0.8.202, captured on an Android emulator before importing any personal workout history.</em></p>
+<p align="center"><img src="docs/screenshots/fitness-overview.png" alt="Fitness Android Overview showing Today, Week and Summary navigation, recovery guide, start workout and calendar" width="270"><br><em>Fresh-install Overview, captured on an Android emulator before importing any personal workout history.</em></p>
 
 ## What you can do
 
@@ -57,7 +57,7 @@ Fitness aims to communicate directly with devices wherever their protocols permi
 
 ## Get started
 
-1. [Download Fitness Mobile 0.8.202](https://github.com/Chreece/Fitness-Releases/releases/download/v0.8.202/Fitness-Mobile-0.8.202.apk) or choose the latest phone APK on the [Releases page](https://github.com/Chreece/Fitness-Releases/releases/latest).
+1. Open the [latest release](https://github.com/Chreece/Fitness-Releases/releases/latest) and download the full phone APK named `Fitness-Mobile-….apk` from Assets.
 2. Open the APK on your Android device and approve the installation. Android may ask you to allow installation from the app that opened the APK; only allow this for a download you trust from this repository.
 3. Open Fitness and follow the onboarding guide. Set up your profile, training preferences and equipment, then connect any devices or optional services that you want to use.
 4. You can start planning and recording workouts without pairing a watch or linking an online service.
@@ -68,9 +68,9 @@ Full APK releases provide first-install packages and may be older than the curre
 
 ### Optional Wear OS companion
 
-- For the first watch installation, or when upgrading from a watch build earlier than 0.8.153, download the signed `Fitness-Wear-<version>.apk` from the [Releases page](https://github.com/Chreece/Fitness-Releases/releases) or [download the 0.8.202 watch APK](https://github.com/Chreece/Fitness-Releases/releases/download/v0.8.202/Fitness-Wear-0.8.202.apk). Install it **on your watch** using [Wear OS wireless debugging](https://developer.android.com/training/wearables/get-started/debug-wifi), not on your phone. The phone and watch have separate APKs; updating the phone does not automatically replace the watch app.
-- From version 0.8.153 onward, open **Settings → App updates** on the watch to select Stable or Beta and check for updates. Enable update notifications if you want alerts. Alternatively, open **App updates → Update watch** on a nearby paired phone to request a check on the watch's selected channel.
-- With Fitness 0.8.191 or later installed on the watch, **Update watch** on Android starts the download, verification and installation on a nearby watch. Allow Fitness notifications and installation access on the watch first. If Wear OS asks for confirmation, tap the watch notification and approve. Finish any workout before updating. An older watch may still need **Download and install** on the watch for this first upgrade.
+- For the first watch installation, or if your watch does not yet have an in-app updater, download the signed `Fitness-Wear-….apk` from the [latest release](https://github.com/Chreece/Fitness-Releases/releases/latest). Install it **on your watch** using [Wear OS wireless debugging](https://developer.android.com/training/wearables/get-started/debug-wifi), not on your phone. The phone and watch have separate APKs; updating the phone does not automatically replace the watch app.
+- Open **Settings → App updates** on the watch to select Stable or Beta and check for updates. Enable update notifications if you want alerts. Alternatively, open **App updates → Update watch** on a nearby paired phone to request a check on the watch's selected channel.
+- On supported watch builds, **Update watch** on Android starts the download, verification and installation on a nearby watch. Allow Fitness notifications and installation access on the watch first. If Wear OS asks for confirmation, tap the watch notification and approve. Finish any workout before updating. An older watch may still need **Download and install** on the watch for this first upgrade.
 - The phone shows Wear OS options for connected watches and watches linked in Fitness. If you have just connected a watch, reopen Fitness and the update menu. Apple Watch, Garmin and Polar controls remain separate.
 
 **First installation using only an Android phone:** a third-party sideloading tool such as Wear Installer 2 is an alternative to computer-based ADB. Follow the [developer's setup guide](https://freepoc.org/wear-installer-2-help-page/) on a trusted local Wi-Fi network. On Wear OS 4 or later, enable ADB and wireless debugging on the watch. Enter the watch's IP in Wear Installer 2 and confirm with **Done**. In the phone app, select **Pair with watch → Enable**, then initiate pairing from the watch and enter its temporary pairing code and port in Wear Installer 2. Wait until pairing succeeds. Next, use the separate connection port shown on the watch's main wireless debugging screen and select the downloaded watch APK via **Custom APK**. If the watch has no ADB-paired device yet, resolve the pairing step before attempting APK installation. Disable both debugging settings when finished.
@@ -79,16 +79,16 @@ For independent workouts, assign your compatible sensors under **Settings → Wo
 
 #### Direct watch health and sleep
 
-From version 0.8.156, update both phone and watch. On the watch, select your approved phone in **Sync with phone**, then open **Health & sleep** and enable sync (from 0.8.159, under **Health**). Grant the relevant activity and sensor permissions.
+Keep both phone and watch up to date. On the watch, select your approved phone in **Sync with phone**, then open **Health** and enable sync. Grant the relevant activity and sensor permissions.
 
 Supported health measurements, such as steps, distance and heart rate, and available sleep intervals collected after opt-in can sync to your approved nearby phone without Fitbit or Health Connect. This is separate from optional internet sync for saved workouts. Collection uses system-managed passive sensor batches and defers background transfer during workouts or low battery. Previous nights are not backfilled.
 
 Sleep duration and available measurements depend on device capabilities and permissions. Optional sleep phases are experimental estimates, not clinically validated or verified for every watch; missing data is not invented.
 
-From 0.8.159, the watch's seven-day plan comes from the approved nearby phone, with the most recently synchronized plan available offline. The watch also has a Health dashboard and optional **Fitness Health** Tile. On Pixel Watch, open the Tile picker by holding an existing Tile, tap the add control, and choose Fitness Health ([Google's guide](https://support.google.com/googlepixelwatch/answer/12662644)). Displayed measurements depend on device capabilities and permissions.
+The watch's seven-day plan comes from the approved nearby phone, with the most recently synchronized plan available offline. The watch also has a Health dashboard and optional **Fitness Health** Tile. On Pixel Watch, open the Tile picker by holding an existing Tile, tap the add control, and choose Fitness Health ([Google's guide](https://support.google.com/googlepixelwatch/answer/12662644)). Displayed measurements depend on device capabilities and permissions.
 
 
-From 0.8.160, compatible watch faces also offer individual Fitness health complications. Edit a supported text complication slot and look for the **Fitness · Steps**, **Fitness · Heart rate** and other Fitness entries. These are separate from the Fitness Health Tile, and available readings are based on cached watch measurements.
+Compatible watch faces also offer individual Fitness health complications. Edit a supported text complication slot and look for the **Fitness · Steps**, **Fitness · Heart rate** and other Fitness entries. These are separate from the Fitness Health Tile, and available readings are based on cached watch measurements.
 
 ## Privacy and optional connectivity
 
