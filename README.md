@@ -10,7 +10,7 @@
 
 Fitness is designed for people who want to understand their progress, plan sustainable training and use their existing sports devices without being tied to a single manufacturer's ecosystem. Whether you run, cycle indoors or outdoors, train for strength, or practise flexibility, the goal is to bring your workout planning, live sessions, health measurements and recovery together on your phone.
 
-The Android app is standalone. A Fitness server, Home Assistant installation, cloud account or companion watch is not required for its core training features. The aim is to expand local interoperability and bring as much of the broader Fitness feature set as possible to Android, while keeping optional online services separate.
+Fitness brings local device interoperability, offline training and optional connected services together in a native Android experience.
 
 Fitness is actively developed and welcomes real-world testing. Device support is continually expanding.
 
@@ -43,7 +43,7 @@ Actual Android app screens captured on a fresh emulator installation, without pe
 | **Build consistent habits** | Weekly points based on adherence to your personal targets, partial credit for progress, badges and optional reminders. The aim is consistency, not accumulating points by exercising more than planned. |
 | **Connect your equipment** | Bluetooth Low Energy (BLE), supported USB ANT+ adapters, compatible watches, heart-rate sensors, cycling sensors, indoor training equipment and other supported health devices such as scales. |
 | **Make training fit your home** | Optional Home Assistant connectivity using its REST API, workout status and controls, supported smart lighting for real-time visual feedback, music and TV presentation through compatible receivers. |
-| **Train together** | Optional Fitness Circle social features, sharing and challenges. Internet access is needed for hosted social features; personal training does not depend on them. |
+| **Train together** | Optional Fitness Circle social features, sharing and challenges. Hosted social features use an internet connection. |
 
 Training and recovery guidance is intended to be evidence-informed and personalised, not medical advice. Missing or uncertain measurements should not be treated as verified data.
 
@@ -60,7 +60,7 @@ The built-in Fitness trainer provides visual guidance alongside the workout step
 
 ## Device interoperability
 
-Fitness aims to communicate directly with devices wherever their protocols permit it, instead of requiring a manufacturer's cloud for every operation.
+Fitness aims to communicate directly with devices wherever their protocols permit it.
 
 - **BLE and ANT+:** connect compatible heart-rate, speed/cadence and power sensors and indoor trainers for supported live readings. USB ANT+ requires a compatible Android device, adapter and connection (for example USB OTG).
 - **Garmin:** compatible devices have direct sync workflows for supported workout and health files, device information, selected settings and workout transfers. Supported watches can receive opt-in phone notifications through a continuous connection.
@@ -75,11 +75,11 @@ Fitness aims to communicate directly with devices wherever their protocols permi
 1. Open the [latest release](https://github.com/Chreece/Fitness-Releases/releases/latest) and download the full phone APK named `Fitness-Mobile-<version>.apk` from Assets.
 2. Open the APK on your Android device and approve the installation. Android may ask you to allow installation from the app that opened the APK; only allow this for a download you trust from this repository.
 3. Open Fitness and follow the onboarding guide. Set up your profile, training preferences and equipment, then connect any devices or optional services that you want to use.
-4. You can start planning and recording workouts without pairing a watch or linking an online service.
+4. Explore your training plan, schedule your first workout and start recording.
 
 **Updating from an older build** If the old updater cannot read the certificate, keep Fitness installed and open the official phone APK. Continue only when Android offers to update the existing app. If Android reports a signing conflict or Play Protect blocks the install, stop and keep protection enabled. Report the phone model, Android version and exact warning. The app uses optional notification access for forwarding selected phone alerts to wearables.
 
-Full APK releases provide first-install packages and may be older than the current in-app version. After installing, use **App updates** on your phone to check the Stable channel for the current signed update. Existing users should also use the **in-app updater** for subsequent signed updates and release notes. The updater supports incremental downloads; installation requires your approval. No GitHub token is required for public updates. Keep your existing installation when updating, rather than uninstalling and losing local app data.
+Full APK releases provide first-install packages and may be older than the current in-app version. After installing, use **App updates** on your phone to check the Stable channel for the current signed update. Existing users should also use the **in-app updater** for subsequent signed updates and release notes. The updater supports incremental downloads; installation requires your approval. Keep your existing installation when updating, rather than uninstalling and losing local app data.
 
 ### Optional Wear OS companion
 
@@ -96,7 +96,7 @@ For independent workouts, assign your compatible sensors under **Settings → Wo
 
 Keep both phone and watch up to date. On the watch, select your approved phone in **Sync with phone**, then open **Health** and enable sync. Grant the relevant activity and sensor permissions.
 
-Supported health measurements, such as steps, distance and heart rate, and available sleep intervals collected after opt-in can sync to your approved nearby phone without Fitbit or Health Connect. This is separate from optional internet sync for saved workouts. Collection uses system-managed passive sensor batches and defers background transfer during workouts or low battery. Previous nights are not backfilled.
+Supported health measurements, such as steps, distance and heart rate, and available sleep intervals collected after opt-in can sync directly to your approved nearby phone. This is separate from optional internet sync for saved workouts. Collection uses system-managed passive sensor batches and defers background transfer during workouts or low battery. Previous nights are not backfilled.
 
 Sleep duration and available measurements depend on device capabilities and permissions. Optional sleep phases are experimental estimates, not clinically validated or verified for every watch; missing data is not invented.
 
