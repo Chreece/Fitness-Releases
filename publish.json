@@ -1,6 +1,6 @@
 {
   "format": "FIT1",
-  "version": "0.8.206",
-  "base": "0.8.205",
-  "baseSha256": "560dc96960bf632de2c700f33e138a492a4f10f58b04db10a0a16ae361fdbfb8"
+  "version": "0.8.207",
+  "base": "0.8.206",
+  "baseSha256": "e9602be66939a1e9e0fed739efa5a846c9ceed03349441544222c666aff1af58"
 }
