@@ -16,7 +16,22 @@ Fitness is actively developed and welcomes real-world testing. Device support is
 
 ## App screenshots
 
-<p align="center"><img src="docs/screenshots/fitness-overview.png" alt="Fitness Android Overview showing Today, Week and Summary navigation, recovery guide, start workout and calendar" width="270"><br><em>Fresh-install Overview, captured on an Android emulator before importing any personal workout history.</em></p>
+Actual Android app screens captured on a fresh emulator installation, without personal workout or health data.
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/fitness-overview.png" alt="Fitness Overview with Today, Week and Summary navigation, recovery guide, start workout, and calendar" width="230"><br><b>Overview</b></td>
+    <td align="center"><img src="docs/screenshots/fitness-live-workout-setup.png" alt="Fitness live workout launch screen with running selected, workout type and start controls" width="230"><br><b>Live workout setup</b></td>
+    <td align="center"><img src="docs/screenshots/fitness-calendar.png" alt="Fitness workout calendar with month, week and agenda views, workout locations and scheduling" width="230"><br><b>Workout calendar</b></td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/fitness-recovery.png" alt="Fitness recovery guide with daily fatigue, soreness and perceived recovery check-in, sleep target and history" width="230"><br><b>Recovery check-in</b></td>
+    <td align="center"><img src="docs/screenshots/fitness-settings.png" alt="Fitness settings with searchable categories for personal details, training, connections and app settings" width="230"><br><b>Settings and setup</b></td>
+  </tr>
+</table>
 
 ## What you can do
 
@@ -57,7 +72,7 @@ Fitness aims to communicate directly with devices wherever their protocols permi
 
 ## Get started
 
-1. Open the [latest release](https://github.com/Chreece/Fitness-Releases/releases/latest) and download the full phone APK named `Fitness-Mobile-….apk` from Assets.
+1. Open the [latest release](https://github.com/Chreece/Fitness-Releases/releases/latest) and download the full phone APK named `Fitness-Mobile-<version>.apk` from Assets.
 2. Open the APK on your Android device and approve the installation. Android may ask you to allow installation from the app that opened the APK; only allow this for a download you trust from this repository.
 3. Open Fitness and follow the onboarding guide. Set up your profile, training preferences and equipment, then connect any devices or optional services that you want to use.
 4. You can start planning and recording workouts without pairing a watch or linking an online service.
@@ -68,7 +83,7 @@ Full APK releases provide first-install packages and may be older than the curre
 
 ### Optional Wear OS companion
 
-- For the first watch installation, or if your watch does not yet have an in-app updater, download the signed `Fitness-Wear-….apk` from the [latest release](https://github.com/Chreece/Fitness-Releases/releases/latest). Install it **on your watch** using [Wear OS wireless debugging](https://developer.android.com/training/wearables/get-started/debug-wifi), not on your phone. The phone and watch have separate APKs; updating the phone does not automatically replace the watch app.
+- For the first watch installation, or if your watch does not yet have an in-app updater, download the signed `Fitness-Wear-<version>.apk` from the [latest release](https://github.com/Chreece/Fitness-Releases/releases/latest). Install it **on your watch** using [Wear OS wireless debugging](https://developer.android.com/training/wearables/get-started/debug-wifi), not on your phone. The phone and watch have separate APKs; updating the phone does not automatically replace the watch app.
 - Open **Settings → App updates** on the watch to select Stable or Beta and check for updates. Enable update notifications if you want alerts. Alternatively, open **App updates → Update watch** on a nearby paired phone to request a check on the watch's selected channel.
 - On supported watch builds, **Update watch** on Android starts the download, verification and installation on a nearby watch. Allow Fitness notifications and installation access on the watch first. If Wear OS asks for confirmation, tap the watch notification and approve. Finish any workout before updating. An older watch may still need **Download and install** on the watch for this first upgrade.
 - The phone shows Wear OS options for connected watches and watches linked in Fitness. If you have just connected a watch, reopen Fitness and the update menu. Apple Watch, Garmin and Polar controls remain separate.
