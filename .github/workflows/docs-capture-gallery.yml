@@ -1,0 +1,205 @@
+name: Capture Fitness native documentation gallery
+on:
+  push:
+    branches: ['docs-capture-fitness-gallery-0204']
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - name: Fetch and verify published APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download v0.8.204 --repo Chreece/Fitness-Releases --pattern 'Fitness-Mobile-0.8.204.apk' --dir /tmp
+          echo 'c951c2e501fc9dc22686f1be68af065945687ca0527a551a7c61650700952679  /tmp/Fitness-Mobile-0.8.204.apk' | sha256sum -c -
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs /tmp/Fitness-Mobile-0.8.204.apk | grep -Fx 'Signer #1 certificate SHA-256 digest: 0d7cc520c3cb20b1adb7212ccddf9c9d9f2c9397314c89c3027f50fd56d116d3'
+      - name: Enable emulator acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Prepare disposable UI capture
+        run: |
+          cat > /tmp/fitness-gallery.py <<'PY'
+          from pathlib import Path
+          import re, subprocess, time, xml.etree.ElementTree as ET
+          PKG="org.chreece.fitness.app"
+          out=Path("phone-previews");out.mkdir(exist_ok=True)
+          def adb(*x,bin=False):return subprocess.check_output(["adb",*x],timeout=30,text=not bin)
+          def nodes():
+              for _ in range(3):
+                  try:
+                      adb("shell","rm","-f","/sdcard/fitness-shot.xml")
+                      adb("shell","uiautomator","dump","/sdcard/fitness-shot.xml")
+                      return list(ET.fromstring(adb("shell","cat","/sdcard/fitness-shot.xml")).iter("node"))
+                  except (subprocess.SubprocessError,ET.ParseError):time.sleep(.4)
+              return []
+          def label(n):return (n.get("text") or n.get("content-desc") or "").strip()
+          def labels(ns):return sorted({s for n in ns for s in (n.get("text",""),n.get("content-desc","")) if s})
+          def box(n):
+              v=list(map(int,re.findall(r"\d+",n.get("bounds",""))))
+              return v if len(v)==4 and v[2]>v[0] and v[3]>v[1] else None
+          def find(ns,wanted,prefix=False):
+              wanted=wanted.casefold()
+              choices=[]
+              for n in ns:
+                  if n.get("package")!=PKG or not box(n):continue
+                  for s in (n.get("text",""),n.get("content-desc","")):
+                      s=s.strip().casefold()
+                      exact=s==wanted
+                      if exact or prefix and (s.startswith(wanted+" ·") or s.startswith(wanted+"\n") or s.startswith(wanted+" ") or s.startswith(wanted+":")):
+                          x,y,r,b=box(n);choices.append((not exact,n.get("clickable")!="true",(r-x)*(b-y),n));break
+              return min(choices,key=lambda a:a[:3])[3] if choices else None
+          def press(n):
+              x,y,r,b=box(n)
+              print("Tap",label(n),[x,y,r,b],flush=True)
+              adb("shell","input","tap",str((x+r)//2),str((y+b)//2));time.sleep(1.0)
+          def state(tag):
+              ns=nodes();print(tag,labels(ns),flush=True);return ns
+          def wait(wanted,seconds=12,prefix=False,scroll=False):
+              deadline=time.monotonic()+seconds
+              while time.monotonic()<deadline:
+                  ns=nodes()
+                  n=find(ns,wanted,prefix)
+                  if n is not None:return n
+                  if scroll:
+                      a=next((x for x in ns if x.get("package")==PKG and x.get("scrollable")=="true" and box(x)),None)
+                      if a is not None:
+                          x,y,r,b=box(a);adb("shell","input","swipe",str((x+r)//2),str(b-30),str((x+r)//2),str(y+35),"400")
+                  time.sleep(.35)
+              raise RuntimeError("Missing "+wanted+"; visible: "+repr(labels(nodes())))
+          def tap(wanted,seconds=12,prefix=False,scroll=False):
+              press(wait(wanted,seconds,prefix,scroll));state("after "+wanted)
+          def optional(wanted,seconds=4,prefix=False):
+              try:tap(wanted,seconds,prefix);return True
+              except Exception:return False
+          def back():
+              adb("shell","input","keyevent","4");time.sleep(.8)
+          def capture(name,proof):
+              ns=nodes()
+              if not any(n.get("package")==PKG for n in ns) or not any(find(ns,p,True) is not None for p in proof):
+                  raise RuntimeError("Capture proof missing for "+name+" "+repr(labels(ns)))
+              time.sleep(.6)
+              (out/(name+".png")).write_bytes(adb("exec-out","screencap","-p",bin=True))
+              print("CAPTURED",name,flush=True)
+          def launch():
+              adb("shell","am","start","-W","-n",PKG+"/org.chreece.fitness.MainActivity")
+              deadline=time.monotonic()+75
+              while time.monotonic()<deadline:
+                  ns=nodes();t=labels(ns)
+                  if "Setup guide" in t and "Not now" in t:
+                      n=next(n for n in ns if label(n)=="Not now" and box(n))
+                  elif "Viewing full screen" in t:
+                      n=next((n for n in ns if label(n)=="Got it" and box(n)),None)
+                  elif any("Quickstep" in x and "responding" in x or "Process system isn't responding" in x for x in t):
+                      n=next((n for n in ns if label(n)=="Wait" and box(n)),None)
+                  elif {"Today","Week","Summary"}<=set(t) and "Overview" in t:
+                      state("overview");return
+                  else:n=None
+                  if n is not None:press(n)
+                  time.sleep(.6)
+              raise RuntimeError("Overview unavailable: "+repr(labels(nodes())))
+          def reset():
+              adb("shell","am","force-stop",PKG);launch()
+          def attempt(name,fun):
+              try:reset();fun()
+              except Exception as e:print("SKIPPED",name,str(e),flush=True)
+          def input_text(text):
+              adb("shell","input","text",text.replace(" ","%s"));time.sleep(1)
+              if "mInputShown=true" in adb("shell","dumpsys","input_method"):back()
+              state("search results")
+          def profile():
+              tap("Profile settings",prefix=True)
+              capture("profile-settings",["Search settings","Personal details","Training equipment","Profile","Setup guide"])
+          def find_setting(name):
+              profile()
+              try:tap(name,5,True)
+              except Exception:
+                  tap("Search settings",5,True)
+                  input_text(name)
+                  tap(name,12,True,True)
+          def recovery():
+              tap("Recovery guide",prefix=True)
+              capture("recovery-guide",["Recovery guide","Daily check-in","Recovery","How are you feeling","Are you recovered"])
+          def calendar():
+              # The fresh Overview offers this directly, separate from the gear menu.
+              tap("Workout calendar",prefix=True)
+              capture("workout-calendar",["Workout calendar","Previous month","Next month","Today"])
+          def week():
+              tap("Week")
+              capture("weekly-overview",["Week","This week","Workouts"])
+          def summary():
+              tap("Summary")
+              capture("summary",["Summary","This year","This month"])
+          def exercises():
+              find_setting("Exercises")
+              capture("exercises-settings",["Exercise library","Favourites","Blocked exercises","Exercises"])
+              tap("Exercise library",prefix=True,scroll=True)
+              capture("exercise-library",["Search exercises","Exercise library"])
+              tap("Search exercises",prefix=True)
+              input_text("Bodyweight Squat")
+              tap("Bodyweight Squat",15,True,True)
+              capture("exercise-trainer",["Fitness trainer","Exercise steps","Bodyweight Squat","Next pose"])
+          def plan():
+              find_setting("7-day plan")
+              capture("adaptive-plan",["7-day plan","Generate another plan","Available weekdays","Workout types"])
+          def features():
+              find_setting("Fitness settings")
+              capture("fitness-settings",["Fitness settings","Fitness Features","Dashboard features","Training motivation"])
+              if optional("Fitness Features",5,True):
+                  capture("fitness-features",["Fitness Features","Training","7-day plan","Recovery insights"])
+                  # Enable only the documented planner option on the disposable demo.
+                  ns=nodes()
+                  option=find(ns,"7-day plan",True)
+                  if option is not None:
+                      checked=option.get("checked")
+                      if checked=="false":press(option)
+          def workout():
+              tap("Start workout",prefix=True)
+              # This now opens Live workout, not the historical Workout recorder modal.
+              capture("live-workout-setup",["Live workout","Workout type","My workouts","Force start"])
+              if optional("Workout type",5,True):
+                  capture("workout-types",["Workout type","Walking","Running","Strength"])
+                  if optional("Walking",4,True):
+                      optional("OK",3)
+              if optional("Force start",4,True) or optional("Start workout",4,True):
+                  time.sleep(2)
+                  ns=state("workout running")
+                  if find(ns,"Pause",True) is not None:
+                      capture("live-workout",["Pause","Stop workout","Recording","Workout time"])
+                      optional("Pause",4,True)
+                      if optional("Stop workout",4,True):
+                          capture("workout-finish",["Save workout","Discard workout","Stop workout"])
+                          optional("Save workout",4,True)
+                          time.sleep(1)
+                          try:capture("workout-details",["Workout details","Duration","Walking"])
+                          except RuntimeError as e:print(e)
+          adb("shell","input","keyevent","KEYCODE_WAKEUP");adb("shell","wm","dismiss-keyguard")
+          adb("shell","settings","put","global","airplane_mode_on","1")
+          adb("shell","svc","wifi","disable");adb("shell","svc","data","disable")
+          adb("shell","pm","grant",PKG,"android.permission.POST_NOTIFICATIONS")
+          launch();capture("overview",["Overview"])
+          for name,fn in [("calendar",calendar),("recovery",recovery),("exercises",exercises),("plan",plan),("features",features),("plan-after-features",plan),("week",week),("summary",summary),("live",workout)]:
+              attempt(name,fn)
+          print("CAPTURE COUNT",len(list(out.glob("*.png"))),flush=True)
+          if len(list(out.glob("*.png")))<3:raise SystemExit("Fewer than three candidate app screens")
+          PY
+      - uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
+        with:
+          api-level: 35
+          arch: x86_64
+          profile: pixel_6
+          disk-size: 4G
+          emulator-boot-timeout: 360
+          disable-animations: true
+          script: adb install /tmp/Fitness-Mobile-0.8.204.apk && python3 /tmp/fitness-gallery.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: fitness-native-gallery
+          path: phone-previews/*.png
+          retention-days: 3
+          if-no-files-found: warn
